@@ -28,7 +28,7 @@
         gr.u_subcategory = r.subcategory;
         gr.u_ci_class = r.ci_class;
         gr.u_assignment_group = groupId(r.group);
-        gr.active = true;
+        gr.u_active = true;
         gr.update(); // insert or update
         gs.info('Routing rule ready: ' + r.name);
     });

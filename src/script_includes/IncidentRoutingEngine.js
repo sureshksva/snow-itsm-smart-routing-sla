@@ -62,7 +62,7 @@ IncidentRoutingEngine.prototype = {
         var best = null;
 
         var rule = new GlideRecord(this.RULE_TABLE);
-        rule.addActiveQuery();
+        rule.addQuery('u_active', true);
         rule.orderBy('u_order');
         rule.query();
 

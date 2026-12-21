@@ -59,14 +59,17 @@ flowchart LR
 4. Inside the chosen group, choose the active member who is **marked available** and has the **fewest open incidents**.
 5. If no rule matches, the incident goes to the fallback group (system property). Every decision is written to the work notes so it can be audited.
 
-## 🚀 Setup on a PDI
+## 📦 Install
 
-1. Create the `u_incident_routing_rule` table (fields listed in [docs/configuration.md](docs/configuration.md)).
-2. Create the Script Includes and Business Rules from `src/`.
-3. Add the system properties.
-4. Create the SLA definitions and the flow (step-by-step in `docs/`).
-5. Load demo routing rules with [`src/fix_scripts/seed_routing_rules.js`](src/fix_scripts/seed_routing_rules.js).
-6. For the webhook, use any free request-inspector URL (such as webhook.site) as `x.mi.webhook_url`.
+**Option 1 – Update set (recommended)**
+1. Download the XML from [`update-set/`](update-set).
+2. In your instance: **System Update Sets ▸ Retrieved Update Sets ▸ Import Update Set from XML**, then **Preview** and **Commit**.
+3. Run the Fix Script **Seed demo routing rules** (System Definition ▸ Fix Scripts ▸ open ▸ *Run Fix Script*).
+4. Set `x.mi.webhook_url` to your Teams/Slack webhook, or a test URL from webhook.site.
+
+**Option 2 – Build from source:** create the records listed under *Components* using the code in [`src/`](src). The table definition is in [docs/configuration.md](docs/configuration.md).
+
+**Manual step in both cases:** the SLA escalation flow is built in Flow Designer, following [docs/flow-sla-escalation.md](docs/flow-sla-escalation.md).
 
 ## ✅ Testing
 

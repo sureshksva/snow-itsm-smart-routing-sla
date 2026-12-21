@@ -11,7 +11,7 @@
 | `u_ci_class` | Table Name | e.g. `cmdb_ci_linux_server`. Blank = any |
 | `u_location` | Reference → `cmn_location` | Blank = any |
 | `u_assignment_group` | Reference → `sys_user_group` | Mandatory |
-| `active` | True/False | |
+| `u_active` | True/False | Default true |
 
 Field added to `sys_user`: `u_available` (True/False). Agents switch it on and off; a scheduled job or an on-call integration could also set it.
 
